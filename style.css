@@ -190,6 +190,9 @@ a.chip:hover { text-decoration: none; background: var(--accent-soft); color: var
 .btn:hover { text-decoration: none; background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent); color: #fff; opacity: .9; }
+/* Dark theme: the accent is pale, so the button needs dark text to stay readable */
+:root[data-theme="dark"] .btn-primary { color: #14171b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-primary { color: #14171b; } }
 .contact-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
 /* Timeline */
@@ -226,6 +229,25 @@ footer { padding: 28px 16px 64px; color: var(--muted); font-size: 0.88rem; }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .card { padding: 16px; }
   .card-head { flex-direction: column; gap: 6px; }
+}
+
+/* Phones: all six page links fit, and profile icons get their own row at a tappable size */
+@media (max-width: 560px) {
+  .topnav-inner { gap: 4px; }
+  .topnav .links { flex: 1 1 auto; justify-content: space-between; gap: 0; margin-left: -5px; }
+  .topnav .links a { font-size: 0.75rem; padding: 6px 5px; }
+  .theme-toggle { width: 28px; height: 28px; margin-left: 0; }
+  .social { margin-left: 0; width: 100%; gap: 8px; }
+  .social a { padding: 9px; }
+  .social a .icon { width: 16px; height: 16px; }
+}
+@media (max-width: 359px) { .topnav .links { justify-content: flex-start; } }
+
+/* Keyboard focus and reduced motion */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }
 
 /* Research directions */
